@@ -1,0 +1,31 @@
+{
+  "name": "OfferForge — 双语本地求职止损与 ATS 简历工坊",
+  "short_name": "OfferForge",
+  "description": "100% 本地运行的中英双语求职匹配评分、ATS 单栏简历与面试备忘工坊",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#16795A",
+  "background_color": "#FAF8F4",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

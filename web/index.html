@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16795A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="OfferForge" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>OfferForge ⚡ — 双语本地 AI 求职止损评分与 ATS 简历工坊</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
+            <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+            <path d="M19 8v3" />
+            <path d="M8.5 11.5h5" />
+            <path d="M8.5 15h3.5" />
+            <path d="M14.5 18l2 2 4-4.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">OfferForge</div>
+          <div class="brand-sub" data-i18n="brandSub">纯本地双语求职匹配评分 · ATS 单栏简历工坊</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="planBadge" class="pill warn">免费试用：剩余 2 次 PDF 导出</span>
+        <button class="btn" type="button" id="btnLangToggle" aria-label="Switch language">EN</button>
+        <button class="btn" type="button" id="btnSample" data-i18n="btnSample">载入实测范例</button>
+        <button class="btn btn-primary" type="button" id="btnOpenLicense" data-i18n="btnOpenLicense">输入 Pro 激活码</button>
+      </div>
+    </header>
+
+    <section class="hero no-print">
+      <div>
+        <h1 data-i18n="heroTitle">投简历前先测 10 秒：避开必挂岗位，精准补齐 ATS 关键词</h1>
+        <p data-i18n="heroDesc">100% 本地运行、简历绝不上传第三方服务器。粘贴你的简历与目标岗位 JD，立刻输出 1–5 分止损评分、关键词缺口热力图、ATS 单栏可机筛 PDF 预览与高频面试押题。</p>
+        <div class="badge-row">
+          <span class="pill ok" data-i18n="badgeBilingual">中英双语 ATS 引擎</span>
+          <span class="pill" data-i18n="badgePrivacy">零服务器隐私安全</span>
+          <span class="pill" data-i18n="badgeOfflinePro">支持离线 Pro 买断激活</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2 no-print">
+      <article class="card">
+        <div class="card-head" style="flex-wrap:wrap;gap:8px">
+          <h2 data-i18n="resumeHeading">1. 粘贴你的当前简历（中/英文皆可）</h2>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%">
+            <button class="btn" type="button" id="btnImportResume" data-i18n="btnImportFile" style="padding:5px 10px;font-size:12px">导入 .txt/.md</button>
+            <input id="resumeFileInput" type="file" accept=".txt,.md,text/plain,text/markdown" hidden />
+            <button class="btn" type="button" id="btnClearResume" data-i18n="btnClearDraft" style="padding:5px 10px;font-size:12px">清空</button>
+            <span class="pill" id="resumeCount">0 字</span>
+          </div>
+        </div>
+        <div id="resumeVersionBar" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);max-width:100%">
+          <select id="resumeVersionSelect" aria-label="本地简历版本选择器" style="flex:1 1 130px;min-width:0;max-width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12.5px;font-family:inherit">
+            <option value="" data-i18n="resumeVersionSelectEmpty">暂无已存版本（最多 10 份）</option>
+          </select>
+          <input id="resumeVersionName" type="text" maxlength="40" autocomplete="off" data-i18n-placeholder="resumeVersionNamePlaceholder" placeholder="版本名（如：母版 / 大厂后端）" style="flex:1 1 130px;min-width:0;max-width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12.5px;font-family:inherit" />
+          <button class="btn" type="button" id="btnSaveResumeVersion" data-i18n="btnSaveResumeVersion" style="padding:5px 10px;font-size:12px;white-space:nowrap">保存版本</button>
+          <button class="btn" type="button" id="btnCompareResumeVersions" data-i18n="btnCompareResumeVersions" aria-expanded="false" style="padding:5px 10px;font-size:12px;white-space:nowrap">横评已存版本</button>
+          <button class="btn" type="button" id="btnDeleteResumeVersion" data-i18n="btnDeleteResumeVersion" disabled style="padding:5px 10px;font-size:12px;white-space:nowrap">删除版本</button>
+        </div>
+        <div id="resumeVersionComparePanel" class="no-print" hidden style="margin-bottom:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);max-width:100%;min-width:0;overflow-wrap:anywhere"></div>
+        <textarea id="resumeInput" data-i18n-placeholder="resumePlaceholder" placeholder="粘贴你的简历文本（建议包含项目经历与量化数字，系统仅保存在本地浏览器）..."></textarea>
+      </article>
+      <article class="card">
+        <div class="card-head" style="flex-wrap:wrap;gap:8px">
+          <h2 data-i18n="jdHeading">2. 粘贴目标岗位 JD（职位描述）</h2>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%">
+            <button class="btn" type="button" id="btnImportJd" data-i18n="btnImportFile" style="padding:5px 10px;font-size:12px">导入 .txt/.md</button>
+            <input id="jdFileInput" type="file" accept=".txt,.md,text/plain,text/markdown" hidden />
+            <button class="btn" type="button" id="btnClearJd" data-i18n="btnClearDraft" style="padding:5px 10px;font-size:12px">清空</button>
+            <span class="pill" id="jdCount">0 字</span>
+          </div>
+        </div>
+        <textarea id="jdInput" data-i18n-placeholder="jdPlaceholder" placeholder="粘贴招聘启事的岗位职责与任职要求（支持 BOSS直聘 / LinkedIn / Indeed 复制粘贴）..."></textarea>
+      </article>
+    </section>
+
+    <div class="run-bar no-print">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="button" id="btnAnalyze" data-i18n="btnAnalyze">⚡ 10 秒测匹配度与 ATS 缺口</button>
+        <button class="btn" type="button" id="btnPrintPdf" data-i18n="btnPrintPdf">导出 ATS 单栏 PDF</button>
+      </div>
+      <span class="brand-sub" data-i18n="runTip">提示：点击「载入实测范例」可 1 秒体验真实打分效果</span>
+    </div>
+
+    <section id="resultSection" hidden>
+      <article class="card no-print" style="margin-bottom:18px">
+        <div class="score-grid">
+          <div class="score-box">
+            <div id="fitScoreNum" class="score-num">0.0</div>
+            <div id="verdictLabel" style="font-weight:700;margin-top:6px">—</div>
+            <div id="atsPctLabel" class="score-sub">ATS 过关率预估：—%</div>
+            <button class="btn btn-primary no-print" type="button" id="btnSaveToTracker" data-i18n="btnSaveToTracker" style="margin-top:12px;width:100%">收藏到投递看板</button>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:14px" data-i18n="matchedHeading">已命中核心词（Matched）</div>
+            <div id="matchedKw" class="kw-wrap"></div>
+            <div style="font-weight:700;font-size:14px;margin-top:14px" data-i18n="missingHeading">缺失高优词（建议融入简历）</div>
+            <div id="missingKw" class="kw-wrap"></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-2 no-print">
+        <article class="card">
+          <h3 data-i18n="suggestionsHeading">针对性改写与止损建议</h3>
+          <ul id="suggestionsList" class="list-clean"></ul>
+        </article>
+        <article id="interviewCard" class="card no-print">
+          <div class="card-head" style="flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0">
+              <h3 data-i18n="interviewHeading">基于本 JD 生成的高频面试押题</h3>
+              <span id="interviewProgressBadge" class="pill" data-i18n="interviewProgressInit">已练 0 / 5</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <button class="btn" type="button" id="btnToggleAllFlashcards" aria-expanded="false" data-i18n="btnExpandAllFlashcards">展开全部框架</button>
+              <button class="btn" type="button" id="btnCopyAllFlashcards" data-i18n="btnCopyAllFlashcards">复制全部备忘</button>
+              <button class="btn" type="button" id="btnExportInterviewPrep" data-i18n="btnExportInterviewPrep">导出备忘 .md</button>
+            </div>
+          </div>
+          <ul id="interviewList" class="list-clean" style="list-style:none;padding-left:0;margin:8px 0 0;display:flex;flex-direction:column;gap:10px"></ul>
+        </article>
+      </div>
+
+      <article id="starStudioCard" class="card no-print" style="margin-bottom:18px">
+        <div class="card-head" style="flex-wrap:wrap">
+          <h3 data-i18n="starHeading">STAR 经历要点一键改写</h3>
+          <span id="starModeBadge" class="pill" data-i18n="starBadgeOffline">免 Key 离线可用 · 支持 BYOK AI</span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <button class="btn btn-primary" type="button" id="btnStarOffline" data-i18n="btnStarOffline">一键离线 STAR 改写</button>
+          <button class="btn" type="button" id="btnStarByok" data-i18n="btnStarByok">BYOK AI 深度改写</button>
+          <button class="btn" type="button" id="btnToggleByokConfig" aria-expanded="false" aria-controls="byokConfigPanel" data-i18n="btnByokConfig">配置 BYOK 接口</button>
+        </div>
+
+        <div id="byokConfigPanel" hidden style="background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:14px">
+          <div class="brand-sub" style="margin-bottom:10px" data-i18n="byokPrivacyNote">API Key 仅存于当前浏览器 localStorage，直连你填写的 OpenAI 兼容接口，绝不经过第三方服务器。</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-soft);font-weight:600">
+              <span data-i18n="byokProviderLabel">模型厂商预设</span>
+              <select id="byokProvider" style="width:100%;max-width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-family:inherit">
+                <option value="deepseek">DeepSeek</option>
+                <option value="openai">OpenAI</option>
+                <option value="gemini">Gemini</option>
+                <option value="ollama">Ollama</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-soft);font-weight:600">
+              <span data-i18n="byokBaseUrlLabel">Base URL（OpenAI 兼容）</span>
+              <input id="byokBaseUrl" type="text" autocomplete="off" data-i18n-placeholder="byokBaseUrlPlaceholder" placeholder="接口地址，如 api.deepseek.com/v1" style="width:100%;max-width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-family:inherit" />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-soft);font-weight:600">
+              <span data-i18n="byokModelLabel">模型名称（Model）</span>
+              <input id="byokModel" type="text" autocomplete="off" data-i18n-placeholder="byokModelPlaceholder" placeholder="例如 deepseek-chat / gpt-4o-mini" style="width:100%;max-width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-family:inherit" />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-soft);font-weight:600">
+              <span data-i18n="byokApiKeyLabel">API Key（仅本地保存）</span>
+              <input id="byokApiKey" type="password" autocomplete="off" data-i18n-placeholder="byokApiKeyPlaceholder" placeholder="输入你的 API Key（Ollama 本地模型可留空）" style="width:100%;max-width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-family:inherit" />
+            </label>
+          </div>
+        </div>
+
+        <div id="starScoreDelta" hidden style="margin-bottom:12px;padding:10px 12px;border-radius:var(--r-md);background:var(--emerald-soft);color:var(--emerald);font-size:13px;font-weight:600;word-break:break-word"></div>
+        <div id="starRewriteList" style="display:flex;flex-direction:column;gap:12px">
+          <p class="brand-sub" style="margin:2px 0 0" data-i18n="starEmptyHint">点击「一键离线 STAR 改写」即可免 Key 生成最多 3 条原句对照改写建议，支持一键回填简历并重测 ATS 分数。</p>
+        </div>
+      </article>
+
+      <article id="shareCardStudio" class="card no-print" style="margin-bottom:18px">
+        <div class="card-head" style="flex-wrap:wrap">
+          <h3 data-i18n="shareCardHeading">改前改后对比战报与分享图</h3>
+          <span id="shareCardModeBadge" class="pill" data-i18n="shareCardModeSingle">单次体检战报</span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <button class="btn btn-primary" type="button" id="btnDownloadShareCard" data-i18n="btnDownloadShareCard">一键导出 PNG 战报图</button>
+          <button class="btn" type="button" id="btnCopyShareSummary" data-i18n="btnCopyShareSummary">复制战报摘要</button>
+          <button class="btn" type="button" id="btnResetShareBaseline" data-i18n="btnResetShareBaseline">设为改前基准</button>
+        </div>
+
+        <div id="shareCardPreview" style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:16px;min-width:0;max-width:100%;overflow-wrap:anywhere"></div>
+      </article>
+
+      <article id="coverLetterCard" class="card no-print" style="margin-bottom:18px">
+        <div class="card-head" style="flex-wrap:wrap">
+          <h3 data-i18n="coverLetterHeading">JD 靶向求职信一键生成工坊</h3>
+          <span id="coverLetterModeBadge" class="pill" data-i18n="coverLetterBadgeOffline">免 Key 离线可用 · 支持 BYOK AI</span>
+        </div>
+
+        <div id="coverLetterToneBar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px" role="group" aria-label="Cover letter tone">
+          <span class="brand-sub" style="font-weight:600" data-i18n="coverLetterToneLabel">语气风格：</span>
+          <button class="btn btn-primary" type="button" data-cl-tone="professional" aria-pressed="true" data-i18n="coverLetterToneProfessional">专业正式</button>
+          <button class="btn" type="button" data-cl-tone="concise" aria-pressed="false" data-i18n="coverLetterToneConcise">精炼直达</button>
+          <button class="btn" type="button" data-cl-tone="cold_email" aria-pressed="false" data-i18n="coverLetterToneColdEmail">直邮自荐</button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+          <button class="btn btn-primary" type="button" id="btnCoverLetterOffline" data-i18n="btnCoverLetterOffline">一键离线生成</button>
+          <button class="btn" type="button" id="btnCoverLetterByok" data-i18n="btnCoverLetterByok">BYOK AI 润色</button>
+          <button class="btn" type="button" id="btnCopyCoverLetter" data-i18n="btnCopyCoverLetter">复制求职信</button>
+          <button class="btn" type="button" id="btnDownloadCoverLetter" data-i18n="btnDownloadCoverLetter">下载 .txt</button>
+        </div>
+
+        <textarea id="coverLetterOutput" data-i18n-placeholder="coverLetterPlaceholder" placeholder="点击「一键离线生成」或「BYOK AI 润色」生成针对本 JD 的中英双语求职信，支持在此直接微调后复制或下载 .txt..." style="width:100%;max-width:100%;min-height:220px;box-sizing:border-box;overflow-wrap:anywhere"></textarea>
+      </article>
+
+      <article class="card">
+        <div class="card-head no-print">
+          <h3 data-i18n="atsPreviewHeading">ATS 单栏可检索文本预览（打印/另存 PDF 零乱码）</h3>
+          <span class="pill ok" data-i18n="atsSafeBadge">ATS-Safe Single Column</span>
+        </div>
+        <div id="atsPreview" class="ats-sheet"></div>
+      </article>
+    </section>
+
+    <section id="trackerSection" class="card no-print" style="margin-top:18px">
+      <div class="card-head" style="flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 data-i18n="trackerHeading">本地求职投递追踪看板</h3>
+          <span id="trackerCountBadge" class="pill">0 条记录</span>
+        </div>
+        <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn" type="button" id="btnExportLocalBackup" data-i18n="btnExportLocalBackup">导出备份 .json</button>
+          <button class="btn" type="button" id="btnImportLocalBackup" data-i18n="btnImportLocalBackup">导入恢复备份</button>
+          <input id="localBackupFileInput" type="file" accept=".json,application/json" hidden />
+          <button class="btn" type="button" id="btnExportTrackerCsv" data-i18n="btnExportTrackerCsv">一键导出 CSV</button>
+        </div>
+      </div>
+      <div id="trackerFilterBar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="Tracker status filter">
+        <button class="btn btn-primary" type="button" data-tracker-filter="all" aria-pressed="true" data-i18n="trackerFilterAll">全部</button>
+        <button class="btn" type="button" data-tracker-filter="saved" aria-pressed="false" data-i18n="trackerStatusSaved">待投递</button>
+        <button class="btn" type="button" data-tracker-filter="applied" aria-pressed="false" data-i18n="trackerStatusApplied">已投递</button>
+        <button class="btn" type="button" data-tracker-filter="interview" aria-pressed="false" data-i18n="trackerStatusInterview">面试中</button>
+        <button class="btn" type="button" data-tracker-filter="offer" aria-pressed="false" data-i18n="trackerStatusOffer">已拿 Offer</button>
+        <button class="btn" type="button" data-tracker-filter="skipped" aria-pressed="false" data-i18n="trackerStatusSkipped">已止损</button>
+      </div>
+      <div id="trackerList" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+
+    <section id="pricingFaqSection" class="card no-print" style="margin-top:18px">
+      <div class="card-head" style="flex-wrap:wrap">
+        <div>
+          <h3 data-i18n="pricingFaqHeading">免费版 vs Pro 一次买断 · 常见问题</h3>
+          <p class="brand-sub" style="margin:4px 0 0" data-i18n="pricingFaqSub">核心匹配评分与本地工具永久免费；Pro 一次买断解锁无限次 ATS 三套排版 PDF 导出。</p>
+        </div>
+        <span class="pill ok" data-i18n="pricingNoSubBadge">零订阅 · 离线买断</span>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px">
+        <article id="pricingFreeCard" class="card" style="background:var(--bg);margin:0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+          <div>
+            <div class="card-head" style="flex-wrap:wrap;margin-bottom:8px">
+              <h4 style="margin:0;font-size:16px" data-i18n="pricingFreeTitle">免费版（Free）</h4>
+              <span class="pill" data-i18n="pricingFreeBadge">永久免费</span>
+            </div>
+            <p class="brand-sub" style="margin:0 0 10px" data-i18n="pricingFreeDesc">开箱即用的纯本地求职止损与 ATS 体检套件。</p>
+            <ul class="list-clean" style="margin:0">
+              <li data-i18n="pricingFreeFeat1">无限次 1–5 分岗位止损评分与匹配诊断</li>
+              <li data-i18n="pricingFreeFeat2">中英双语 ATS 关键词缺口热力图</li>
+              <li data-i18n="pricingFreeFeat3">基于 JD 生成的 5 题高频面试闪卡与 STAR 框架</li>
+              <li data-i18n="pricingFreeFeat4">免 Key 离线 / BYOK AI STAR 改写与靶向求职信</li>
+              <li data-i18n="pricingFreeFeat5">改前改后对比战报图（PNG 导出与摘要复制）</li>
+              <li data-i18n="pricingFreeFeat6">本地求职投递追踪看板与 CSV 一键导出</li>
+              <li data-i18n="pricingFreeFeat7">含 2 次 ATS 单栏 PDF 导出完整体验</li>
+            </ul>
+          </div>
+        </article>
+
+        <article id="pricingProCard" class="card" style="background:var(--surface-soft);border-color:var(--emerald);margin:0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+          <div>
+            <div class="card-head" style="flex-wrap:wrap;margin-bottom:8px">
+              <h4 style="margin:0;font-size:16px" data-i18n="pricingProTitle">Pro 一次买断版</h4>
+              <span id="pricingProStatusBadge" class="pill warn" data-i18n="pricingProStatusFree">一次买断 · 永久生效</span>
+            </div>
+            <p class="brand-sub" style="margin:0 0 10px" data-i18n="pricingProDesc">面向高频投递与海投冲刺期，一次激活长期离线使用。</p>
+            <ul class="list-clean" style="margin:0">
+              <li data-i18n="pricingProFeat1">包含免费版全部本地评分、改写与面试功能</li>
+              <li data-i18n="pricingProFeat2">无限次 ATS 三套专业排版（经典衬线 / 现代无衬线 / 紧凑单页）PDF 导出</li>
+              <li data-i18n="pricingProFeat3">离线签名激活码，本地校验一次生效、永久可用</li>
+              <li data-i18n="pricingProFeat4">零月费订阅、零账号绑定、零联网验证</li>
+              <li data-i18n="pricingProFeat5">支持小红书 / 闲鱼 / Gumroad 渠道获取离线激活码</li>
+            </ul>
+          </div>
+          <div style="margin-top:4px">
+            <button class="btn btn-primary" type="button" id="btnPricingOpenLicense" data-i18n="btnPricingOpenLicense" style="width:100%">输入 Pro 离线激活码</button>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:20px">
+        <h4 style="margin:0 0 10px;font-size:15px" data-i18n="faqHeading">常见问题（FAQ）</h4>
+        <div id="faqList" style="display:flex;flex-direction:column;gap:8px">
+          <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 14px">
+            <summary style="cursor:pointer;font-weight:600;font-size:14px" data-i18n="faqQ1">我的简历数据会上传到服务器吗？</summary>
+            <p class="brand-sub" style="margin:8px 0 0;line-height:1.6" data-i18n="faqA1">不会。OfferForge 核心评分、关键词分析、投递看板与 ATS PDF 预览全部在你的本地浏览器完成，简历草稿仅保存在本地 localStorage，绝不上传第三方服务器。</p>
+          </details>
+          <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 14px">
+            <summary style="cursor:pointer;font-weight:600;font-size:14px" data-i18n="faqQ2">免费版和 Pro 买断版有什么区别？</summary>
+            <p class="brand-sub" style="margin:8px 0 0;line-height:1.6" data-i18n="faqA2">免费版已完整开放无限次止损评分、双语关键词热力图、5 题面试闪卡、离线/BYOK STAR 改写与求职信、战报图、投递看板及 2 次 ATS PDF 导出体验；Pro 一次买断版在此基础上解锁无限次 ATS 三套排版 PDF 导出。</p>
+          </details>
+          <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 14px">
+            <summary style="cursor:pointer;font-weight:600;font-size:14px" data-i18n="faqQ3">离线激活码如何获取？如何保证永久生效？</summary>
+            <p class="brand-sub" style="margin:8px 0 0;line-height:1.6" data-i18n="faqA3">你可通过小红书、闲鱼或 Gumroad 渠道获取 OFFER-PRO-XXXX-XXXX-CCCC 格式的离线激活码。激活码采用本地签名校验，无需联网验证或登录账号，验证通过后保存在本地浏览器即可永久生效。</p>
+          </details>
+          <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 14px">
+            <summary style="cursor:pointer;font-weight:600;font-size:14px" data-i18n="faqQ4">必须配置 BYOK AI 接口才能使用 STAR 改写和求职信吗？</summary>
+            <p class="brand-sub" style="margin:8px 0 0;line-height:1.6" data-i18n="faqA4">不需要。STAR 经历改写与 JD 靶向求职信均内置免 Key 离线规则引擎，开箱即可直接生成；如果你有 DeepSeek、OpenAI、Gemini 或本地 Ollama 接口，也可以按需选配 BYOK 以获得更深度润色。</p>
+          </details>
+          <details style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 14px">
+            <summary style="cursor:pointer;font-weight:600;font-size:14px" data-i18n="faqQ5">为什么坚持使用 ATS 单栏排版导出 PDF？</summary>
+            <p class="brand-sub" style="margin:8px 0 0;line-height:1.6" data-i18n="faqA5">双栏、表格或复杂图形简历在国内外 ATS 机筛解析时极易出现文字错位或漏读。OfferForge 坚持单栏可检索纯文本排版，通过浏览器原生打印导出矢量 PDF，确保 HR 与机筛系统都能 100% 准确读取。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="licenseModal" class="modal-bg no-print" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 style="margin:0 0 6px" data-i18n="licenseModalTitle">激活 OfferForge Pro（一次买断 · 永久本地生效）</h3>
+      <p class="brand-sub" style="margin:0" data-i18n="licenseModalDesc">输入离线激活码解锁无限次 ATS PDF 导出与全套面试押题。</p>
+      <input id="licenseInput" type="text" placeholder="OFFER-PRO-XXXX-XXXX-CCCC" autocomplete="off" />
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn" type="button" id="btnCloseLicense" data-i18n="btnCloseLicense">取消</button>
+        <button class="btn btn-primary" type="button" id="btnVerifyLicense" data-i18n="btnVerifyLicense">立即验证激活</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print"></div>
+  <script src="app.js"></script>
+</body>
+</html>
